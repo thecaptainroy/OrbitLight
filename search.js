@@ -4,13 +4,54 @@ const icons={search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',bookmark:'M
 const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 $('#lens').innerHTML=svg('search')
 function highlight(i){if(!rows.length)return;idx=(i+rows.length)%rows.length;list.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('active',j===idx);b.lastElementChild.style.visibility=j===idx?'visible':'hidden'});list.querySelector('.active')?.scrollIntoView({block:'nearest'})}
-const narrow=matchMedia('(max-width:540px)'),fullPrompt=q.placeholder
-function layout(){q.placeholder=narrow.matches?'Search anything':fullPrompt}
-narrow.addEventListener('change',layout);layout()
+const narrow=matchMedia('(max-width:540px)')
+function layout(){
+ q.placeholder=filter>=0?'Search '+categories[filter]:narrow.matches?'Search Google':'Search Google, bookmarks and tabs'
+ q.setAttribute('aria-label',q.placeholder)
+}
 
 const categories=['Bookmarks','Tab Groups','Recent']
 const symbols=['bookmark','group','clock']
 let filter=-1,idx=0,rows=[],data=[],revision=0
+narrow.addEventListener('change',layout);layout()
+let suggestions=[],pending,requestController
+function google(text,title=text){
+ return {type:3,title,url:'https://www.google.com/search?q='+encodeURIComponent(text)}
+}
+function updateSearch(event){
+ layout()
+ clearTimeout(pending)
+ requestController?.abort()
+ suggestions=[]
+ draw(false)
+ const term=q.value.trim()
+ if(filter>=0 || event?.isComposing || term.length<2 || term.length>200 || /:\/\/|@/.test(term))return
+ pending=setTimeout(async()=>{
+  const controller=requestController=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),2500)
+  try{
+   const url=new URL('https://suggestqueries.google.com/complete/search')
+   url.search=new URLSearchParams({client:'firefox',q:term,oe:'utf-8'})
+   const response=await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'})
+   if(!response.ok)return
+   const result=await response.json()
+   if(controller.signal.aborted || filter>=0 || q.value.trim()!==term || !Array.isArray(result?.[1]))return
+   const seen=new Set([term.toLowerCase()])
+   for(const value of result[1]){
+    if(typeof value!=='string' || !value.trim() || seen.has(value.trim().toLowerCase()))continue
+    seen.add(value.trim().toLowerCase())
+    suggestions.push(google(value.trim()))
+    if(suggestions.length===5)break
+   }
+   if(suggestions.length)draw()
+  }catch{
+   // The typed query and local results remain usable offline.
+  }finally{clearTimeout(timeout)}
+ },220)
+}
+function rowKey(item){
+ return item && [item.type,item.group?.id ?? item.session ?? item.url,item.title,item.section].join('\n')
+}
 async function refresh(){
  const request=++revision
  const [tree,groups,sessions,tabs]=await Promise.all([
@@ -46,12 +87,20 @@ async function choose(i,newTab){
   else location.assign(item.url)
  }catch{out.textContent='Could not open that item. Try again.';reload()}
 }
-function draw(){
+function draw(preserve=true){
+ const selected=preserve?rowKey(rows[idx]):null
  const term=q.value.trim().toLowerCase()
  list.replaceChildren()
  rows=[]
  $('nav').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===filter))
  if(!term&&filter<0)return
+ if(term&&filter<0){
+  const heading=document.createElement('h2')
+  heading.textContent='Google'
+  list.append(heading)
+  add(google(q.value.trim(),'Search Google for “'+q.value.trim()+'”'))
+  for(const suggestion of suggestions)add(suggestion)
+ }
  let section=''
  for(const r of data){
   if(filter>=0&&filter!==r.type)continue
@@ -65,9 +114,8 @@ function draw(){
   }
   add(r)
  }
- if(term&&filter<0)add({title:'Search Google for “'+q.value.trim()+'”',url:'https://www.google.com/search?q='+encodeURIComponent(q.value.trim()),type:3})
  if(!rows.length)list.innerHTML='<p>No matches</p>'
- highlight(0)
+ highlight(selected?Math.max(0,rows.findIndex(row=>rowKey(row)===selected)):0)
 }
 function add(r){
  const i=rows.push(r)-1,b=document.createElement('button')
@@ -80,12 +128,13 @@ function add(r){
 categories.forEach((name,i)=>{
  const b=document.createElement('button')
  b.innerHTML=svg(symbols[i])+name
- b.onclick=()=>{filter=filter===i?-1:i;q.value='';draw();q.focus()}
+ b.onclick=()=>{filter=filter===i?-1:i;q.value='';updateSearch();q.focus()}
  $('nav').append(b)
 })
-function clearSearch(){q.value='';filter=-1;draw();q.focus()}
+function clearSearch(){q.value='';filter=-1;updateSearch();q.focus()}
 $('#clear').onclick=clearSearch
-q.oninput=draw
+q.oninput=updateSearch
+q.oncompositionend=()=>updateSearch()
 q.onkeydown=e=>{
  if(e.isComposing||!['ArrowUp','ArrowDown','Escape','Enter'].includes(e.key))return
  e.preventDefault()

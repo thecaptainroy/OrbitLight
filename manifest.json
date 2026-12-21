@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "New Tab \u00b7 OrbitLight",
-  "version": "1.1.2",
-  "description": "Search bookmarks, open tab groups and recently closed tabs from a quiet new tab page.",
+  "version": "1.2.0",
+  "host_permissions": ["https://suggestqueries.google.com/*"],
+  "description": "Search Google with live suggestions, find bookmarks, jump to tab groups and reopen closed tabs.",
   "icons": {
     "16": "arc-16.png",
     "32": "arc-32.png",
