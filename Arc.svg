@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="Arc">
+  <rect width="64" height="64" rx="15" fill="#131429"/>
+  <circle cx="32" cy="32" r="24" fill="#060715"/>
+  <path fill="#bec8ff" d="M39 9A24 24 0 0 0 12 45Q18 48 25 46C12 34 18 14 39 9Z"/>
+  <path fill="#bec8ff" d="M15 49Q32 65 50 48Q36 54 26 47Z"/>
+  <path fill="#ffbf91" d="M4 38C16 54 46 43 59 21C55 50 17 66 4 38Z"/>
+  <circle cx="48" cy="14" r="6" fill="#fff3e0"/>
+</svg>

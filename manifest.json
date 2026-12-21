@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "New Tab \u00b7 OrbitLight",
+  "version": "1.1.2",
+  "description": "Search bookmarks, open tab groups and recently closed tabs from a quiet new tab page.",
+  "icons": {
+    "16": "arc-16.png",
+    "32": "arc-32.png",
+    "48": "arc-48.png",
+    "128": "arc-128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "sessions",
+    "tabs",
+    "tabGroups"
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New Tab</title><link rel="icon" type="image/svg+xml" sizes="any" href="Arc.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% 8%,#faf9ff,transparent 68%),#f4f4f8;color:#222332;font:15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:grid;justify-items:center;align-items:start;padding:clamp(26px,13vh,170px) 16px 24px}main{width:min(640px,100%);min-width:0}section{border:1px solid #dedee8;border-radius:21px;background:white;box-shadow:0 20px 54px -22px #36305533,0 3px 8px #39334c08;overflow:hidden}header,nav,button,footer,.hint,.logo{display:flex;align-items:center}header{padding:20px 22px;gap:15px}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}header svg{width:23px;height:23px;color:#73738a}input,button{font:inherit;background:none;color:inherit;border:0}input{min-width:0;flex:1;font-size:22px;outline:none;letter-spacing:-.5px}input::placeholder{color:#85859a;font-size:18px}button{cursor:pointer;gap:7px}button:focus-visible{outline:2px solid #7555cf;outline-offset:-2px}kbd{font:12px system-ui;color:#656479;background:#fff;border:1px solid #e0dfe8;border-radius:5px;padding:1px 5px;box-shadow:0 1px 0 #e0dfe8}nav{padding:0 18px 13px;gap:5px;border-bottom:1px solid #eeedf3}nav button{border-radius:9px;font-size:14px;font-weight:500;padding:8px 12px;color:#666679}nav button[aria-pressed=true]{background:#f0ebff;color:#6742c2}nav button:hover,#results button:hover{background:#f6f5fb}#results{padding:0 10px 10px}#results:empty,section:has(#results:empty) footer{display:none}section:has(#results:empty) nav{border:0}h2{font-size:12px;letter-spacing:.075em;font-weight:600;color:#737387;margin:19px 13px 10px;display:flex;align-items:center;gap:8px}h2 svg{width:16px;height:16px}h2 small{margin-left:auto;font-size:12px;letter-spacing:0;font-weight:400}#results button{width:100%;gap:14px;padding:12px 14px;border-radius:11px;text-align:left;font-size:16px;letter-spacing:-.18px}#results button.active{background:#f0ecff;color:#432492;font-weight:500}#results button>svg{margin-left:auto;color:#7046c4}.logo{justify-content:center;border-radius:7px;background:var(--c);color:white;width:26px;height:26px}.logo svg{width:17px;height:17px;stroke-width:2}footer{border-top:1px solid #eeedf3;padding:14px 22px;background:#fbfbfd;color:#68687b;font-size:12px;gap:20px;flex-wrap:wrap}.hint{gap:5px}.hint:last-child{margin-left:auto}output{display:block;text-align:center;font-size:14px;color:#5741a6;margin:18px 0}p{color:#707084;text-align:center;padding:12px}#clear{padding:5px} @media(max-width:530px){nav{padding-inline:8px;gap:1px}nav button{font-size:12px;padding:8px 7px}footer{padding:12px;gap:10px}.hint:last-child{margin:0}header{padding-inline:15px}input::placeholder{font-size:15px}}
+</style>
+<style>
+body{background:#10112b;color:white;padding-top:clamp(48px,25vh,310px);transition:padding .24s}
+body:has(#results button){padding-top:clamp(18px,10vh,96px)}
+canvas{position:fixed;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);object-fit:cover;filter:blur(var(--blur,7px));z-index:-2}
+section{background:#151530b8;border:1px solid #edeaff47;box-shadow:0 20px 64px #0b06234a,inset 0 1px #ffffff16;backdrop-filter:blur(26px)}
+header svg,input::placeholder,nav button,h2,h2 small,p{color:#d7d6ea}nav{border-color:#ffffff22}
+nav button[aria-pressed=true],#results button.active{background:#cbbaff2b;color:white}
+nav button:hover,#results button:hover{background:#ffffff17}
+footer{background:#100f222e;border-color:#ffffff19;color:#d2cfe7}
+kbd{background:#ffffff0d;color:#e1def6;border-color:#ffffff2e;box-shadow:none}
+#results button>svg,output{color:#eee9ff}
+body{padding-top:clamp(35px,33vh,460px);background:#101337}
+canvas{inset:0;width:100%;height:100%;image-rendering:auto;filter:blur(.55px);transform:scale(1.012)}
+section{background:#151529ba;border-color:#acddff59;backdrop-filter:blur(15px);border-radius:17px}
+nav button[aria-pressed=true],#results button.active{background:#6bead91f;color:#aafaea}
+header svg{color:#aafaea} output{color:white;background:#09102cbf;border-radius:12px}output:not(:empty){padding:8px}
+
+header svg,nav button{color:#cdd6f4!important}section{border-color:#b4befe40}
+@media(max-width:540px){
+ nav{justify-content:space-between;padding:0 10px 10px;gap:0}
+ nav button{padding:8px 5px;font-size:12px;gap:5px}
+ header{padding:14px;gap:9px}
+ header input{font-size:16px}
+}
+@media(max-width:355px){nav button svg{display:none}}
+</style><canvas width="512" height="320" aria-hidden="true"></canvas><script src="sky.js"></script><main><section><header><span id="lens" style="display:contents"></span><input aria-label="Search the web, bookmarks and tabs" placeholder="Search the web, bookmarks and tabs" value="" autocomplete="off" autofocus><button id="clear" aria-label="Clear search"><kbd>esc</kbd></button></header><nav aria-label="Filter"></nav><div id="results"></div><footer><span class="hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span class="hint"><kbd>↵</kbd> Open</span><span class="hint"><kbd>⌘ ↵</kbd> New tab</span><span class="hint"><kbd>esc</kbd> Clear</span></footer></section><output aria-live="polite"></output></main>
+<script src="search.js"></script></html>
