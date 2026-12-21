@@ -2,7 +2,9 @@
 
 A quiet Chrome New Tab page with one search box for your bookmarks, open tab groups and recently closed tabs, set over an animated pixel sky.
 
-![OrbitLight’s search box over an animated night sky](docs/orbitlight.gif)
+<p align="center">
+  <img src="docs/orbitlight.gif" width="640" alt="OrbitLight’s search box over an animated night sky">
+</p>
 
 ## Features
 
