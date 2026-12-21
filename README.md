@@ -39,7 +39,7 @@ A quiet Chrome new tab page with live Google suggestions, bookmarks, tab groups 
 
 ## Install
 
-1. Clone this repository or [download the ZIP](https://github.com/abhii-roy/OrbitLight/archive/refs/heads/main.zip) and unzip it.
+1. Clone this repository or [download the ZIP](https://github.com/thecaptainroy/OrbitLight/archive/refs/heads/main.zip) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select the project folder.
 4. Open a new tab.
